@@ -55,6 +55,7 @@ export function TiptapEditor({
         },
       }),
     ],
+    immediatelyRender: false,
     content,
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML())
