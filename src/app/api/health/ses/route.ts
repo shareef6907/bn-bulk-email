@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { SESClient, GetAccountCommand } from '@aws-sdk/client-ses'
+import { SESClient, GetSendQuotaCommand } from '@aws-sdk/client-ses'
 
 export async function GET() {
   try {
@@ -11,8 +11,8 @@ export async function GET() {
       },
     })
 
-    // Get account info to verify connection
-    await sesClient.send(new GetAccountCommand({}))
+    // Get send quota to verify connection
+    await sesClient.send(new GetSendQuotaCommand({}))
     
     return NextResponse.json({ status: 'ok' })
   } catch (error) {
