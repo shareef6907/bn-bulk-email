@@ -4,7 +4,7 @@ import { getFileFromS3 } from './s3'
 import mimeTypes from 'mime-types'
 
 const sesClient = new SESClient({
-  region: process.env.AWS_REGION || 'me-south-1',
+  region: process.env.AWS_REGION || 'eu-west-1',
   credentials: {
     accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
@@ -194,7 +194,7 @@ export function wrapInEmailTemplate(bodyHtml: string): string {
           <!-- Footer -->
           <tr>
             <td style="padding: 30px 40px; background-color: #1a1a2e; text-align: center;">
-              <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 14px;">© 2025 Bahrain Nights. All rights reserved.</p>
+              <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 14px;">© 2026 Bahrain Nights. All rights reserved.</p>
               <p style="margin: 0; color: #888888; font-size: 12px;">If you wish to unsubscribe, reply to this email with 'unsubscribe'</p>
             </td>
           </tr>

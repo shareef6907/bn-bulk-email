@@ -49,7 +49,7 @@ cp .env.example .env.local
 Required variables:
 - `AWS_ACCESS_KEY_ID` - Your AWS access key
 - `AWS_SECRET_ACCESS_KEY` - Your AWS secret key
-- `AWS_REGION` - AWS region (e.g., `me-south-1`)
+- `AWS_REGION` - AWS region (must be `eu-west-1`)
 - `S3_BUCKET` - S3 bucket name (`bn-bulk-email-assets`)
 - `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anon key
@@ -67,11 +67,16 @@ Copy and execute in Supabase Dashboard → SQL Editor.
 
 ### 4. Create S3 Bucket
 
-The app will automatically create the S3 bucket on first file upload, or you can create it manually:
+Run the setup script to create the S3 bucket with proper configuration:
 
 ```bash
-aws s3 mb s3://bn-bulk-email-assets --region me-south-1
+npm run setup:s3
 ```
+
+This creates `bn-bulk-email-assets` in `eu-west-1` with:
+- CORS policy for browser uploads
+- Public read access for email images
+- Proper folder structure
 
 ### 5. Run Development Server
 
