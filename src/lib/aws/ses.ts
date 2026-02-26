@@ -76,11 +76,11 @@ function buildMimeMessage(params: SendEmailParams): string {
       message += `${textBody}\r\n\r\n`
     }
     
-    // HTML part
+    // HTML part (base64 encoded to preserve long URLs and special characters)
     message += `--${altBoundary}\r\n`
     message += `Content-Type: text/html; charset=UTF-8\r\n`
-    message += `Content-Transfer-Encoding: quoted-printable\r\n\r\n`
-    message += `${htmlBody}\r\n\r\n`
+    message += `Content-Transfer-Encoding: base64\r\n\r\n`
+    message += `${Buffer.from(htmlBody).toString('base64')}\r\n\r\n`
     message += `--${altBoundary}--\r\n\r\n`
 
     // Attachments
@@ -105,11 +105,11 @@ function buildMimeMessage(params: SendEmailParams): string {
       message += `${textBody}\r\n\r\n`
     }
     
-    // HTML part
+    // HTML part (base64 encoded to preserve long URLs and special characters)
     message += `--${altBoundary}\r\n`
     message += `Content-Type: text/html; charset=UTF-8\r\n`
-    message += `Content-Transfer-Encoding: quoted-printable\r\n\r\n`
-    message += `${htmlBody}\r\n\r\n`
+    message += `Content-Transfer-Encoding: base64\r\n\r\n`
+    message += `${Buffer.from(htmlBody).toString('base64')}\r\n\r\n`
     message += `--${altBoundary}--\r\n`
   }
 
@@ -194,8 +194,7 @@ export function wrapInEmailTemplate(bodyHtml: string): string {
           <!-- Footer -->
           <tr>
             <td style="padding: 30px 40px; background-color: #1a1a2e; text-align: center;">
-              <p style="margin: 0 0 10px 0; color: #ffffff; font-size: 14px;">© 2026 Bahrain Nights. All rights reserved.</p>
-              <p style="margin: 0; color: #888888; font-size: 12px;">If you wish to unsubscribe, reply to this email with 'unsubscribe'</p>
+              <p style="margin: 0; color: #ffffff; font-size: 14px;">© 2026 Bahrain Nights. All rights reserved.</p>
             </td>
           </tr>
         </table>

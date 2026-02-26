@@ -23,14 +23,16 @@ const s3Client = new S3Client({
 const BUCKET_NAME = process.env.S3_BUCKET || 'bn-bulk-email-assets'
 
 export async function ensureBucketExists() {
+  console.log(`[S3] Checking bucket: ${BUCKET_NAME} in region: ${process.env.AWS_REGION || 'eu-west-1'}`)
   try {
     // Check if bucket exists
     await s3Client.send(new HeadBucketCommand({ Bucket: BUCKET_NAME }))
-    console.log(`Bucket ${BUCKET_NAME} already exists`)
+    console.log(`[S3] Bucket ${BUCKET_NAME} already exists`)
     return true
   } catch (error: unknown) {
-    const err = error as { name?: string }
-    if (err.name === 'NotFound' || err.name === '404') {
+    const err = error as { name?: string; Code?: string; $metadata?: { httpStatusCode?: number } }
+    console.log(`[S3] HeadBucket error:`, JSON.stringify({ name: err.name, Code: err.Code, httpStatusCode: err.$metadata?.httpStatusCode }, null, 2))
+    if (err.name === 'NotFound' || err.name === '404' || err.$metadata?.httpStatusCode === 404) {
       // Bucket doesn't exist, create it
       try {
         await s3Client.send(new CreateBucketCommand({ 

@@ -40,8 +40,17 @@ export async function POST(request: NextRequest) {
     )
 
     return NextResponse.json({ uploadUrl, fileKey, publicUrl })
-  } catch (error) {
-    console.error('Error generating upload URL:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+  } catch (error: unknown) {
+    const err = error as { name?: string; message?: string; Code?: string; $metadata?: unknown }
+    console.error('Error generating upload URL:', {
+      name: err.name,
+      message: err.message,
+      Code: err.Code,
+      metadata: err.$metadata,
+    })
+    return NextResponse.json({ 
+      error: 'Internal server error', 
+      details: err.message || err.name || 'Unknown error'
+    }, { status: 500 })
   }
 }
