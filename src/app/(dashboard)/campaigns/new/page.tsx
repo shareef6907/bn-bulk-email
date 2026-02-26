@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
@@ -72,6 +72,9 @@ export default function NewCampaignPage() {
   const [sendingTest, setSendingTest] = useState(false)
   const [testResult, setTestResult] = useState<{ success: boolean; message: string } | null>(null)
   const [showConfirmModal, setShowConfirmModal] = useState(false)
+
+  // Refs
+  const attachmentInputRef = useRef<HTMLInputElement>(null)
 
   // Templates
   const [templates, setTemplates] = useState<Array<{ id: string; name: string; subject: string; body_html: string }>>([])
@@ -290,7 +293,10 @@ export default function NewCampaignPage() {
       alert('Error uploading attachment')
     } finally {
       setUploadingAttachment(false)
-      e.target.value = ''
+      // Reset file input so same file can be selected again
+      if (attachmentInputRef.current) {
+        attachmentInputRef.current.value = ''
+      }
     }
   }
 
@@ -810,35 +816,32 @@ export default function NewCampaignPage() {
                 ))}
                 <div>
                   <input
+                    ref={attachmentInputRef}
                     type="file"
                     multiple
                     onChange={handleAttachmentUpload}
                     className="hidden"
-                    id="attachment-upload"
+                    accept="*/*"
                   />
-                  <label htmlFor="attachment-upload">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="cursor-pointer"
-                      disabled={uploadingAttachment}
-                      asChild
-                    >
-                      <span>
-                        {uploadingAttachment ? (
-                          <>
-                            <Spinner size="sm" className="mr-2" />
-                            Uploading...
-                          </>
-                        ) : (
-                          <>
-                            <Paperclip className="h-4 w-4 mr-2" />
-                            Add Attachment
-                          </>
-                        )}
-                      </span>
-                    </Button>
-                  </label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={uploadingAttachment}
+                    onClick={() => attachmentInputRef.current?.click()}
+                  >
+                    {uploadingAttachment ? (
+                      <>
+                        <Spinner size="sm" className="mr-2" />
+                        Uploading...
+                      </>
+                    ) : (
+                      <>
+                        <Paperclip className="h-4 w-4 mr-2" />
+                        Add Attachment
+                      </>
+                    )}
+                  </Button>
                 </div>
               </div>
             </div>
