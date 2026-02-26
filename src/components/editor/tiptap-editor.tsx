@@ -195,6 +195,7 @@ export function TiptapEditor({
           variant="ghost"
           size="sm"
           onClick={() => fileInputRef.current?.click()}
+          title="Embed image in email body (visible inline)"
         >
           <ImageIcon className="h-4 w-4" />
         </Button>

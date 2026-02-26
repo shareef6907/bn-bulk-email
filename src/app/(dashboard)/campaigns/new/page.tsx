@@ -790,9 +790,17 @@ export default function NewCampaignPage() {
 
             {/* Attachments */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Attachments
-              </label>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-medium text-gray-700">
+                  File Attachments
+                </label>
+                <span className="text-xs text-gray-500">
+                  💡 To embed images in the email body, use the image icon in the toolbar above
+                </span>
+              </div>
+              <p className="text-xs text-gray-500 mb-2">
+                Files added here will be attached for recipients to download (PDFs, documents, etc.)
+              </p>
               <div className="space-y-2">
                 {attachments.map((attachment) => (
                   <div
